@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-demoapp
+  namespace: alexander
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-demoapp
+  template:
+    metadata:
+      labels:
+        app: python-demoapp
+    spec:
+      hostPID: true
+      containers:
+      - name: app
+        image: alexandergayko/python-demoapp:latest
+        ports:
+        - containerPort: 5000
